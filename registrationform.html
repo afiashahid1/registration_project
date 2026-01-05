@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            html{
+                background-color:rgb(181, 173, 184);
+            }
+            body {
+                margin: 70px;
+                margin-left: 400px;
+                margin-right: 400px;
+                text-align: center;
+                background-color: rgb(201, 201, 225);
+                padding: 20px;
+            }
+            label{
+                font-weight: bold;
+                font-family: sans-serif;
+                font-size:20px;
+                width:160px;
+                display: inline-block;
+            }
+            input[type=text], input[type=date], input[type=email], input[type=tel] {
+                background-color: rgba(255, 255, 255, 0.822);
+                font-family: Arial, Helvetica, sans-serif;
+                text-align: center;
+                border: 0px;
+                border-radius: 15px;
+                font-size: 20px;
+                width: 200px;
+                padding: 8px;
+            }
+            input[type=submit], input[type=reset] {
+                background-color: rgb(255, 255, 255);
+                font-family: Arial, Helvetica, sans-serif;
+                text-align: center;
+                border: 0px;
+                border-radius: 15px;
+                font-size: 30px;
+                width: 120px;
+                padding: 8px;
+                font-weight: bolder;
+            }
+        </style>
+        <title>registration form</title>
+        <h1> REGISTRATION FORM </h1>
+    </head>
+    <body>
+        <form action="database.php" onsubmit="return validate()" autocomplete="off" method="post">
+            <label> First Name: </label><input type="text" name="a" id="a" required><br><br>
+            <label> last Name: </label><input type="text" name="b" id="b" required><br><br>
+            <label> date of birth: </label><input type="date" name="c" id="c" required><br><br>
+            <label> email ID: </label><input type="email" name="d" id="d" required><br><br>
+            <label> mobile number: </label><input type="tel" minlength="11" maxlength="11" name="e" id="e" required><br><br>
+            <input type="submit" style="margin-right: 20px;">
+            <input type="reset">
+        </form>
+        <script>
+            function validate(){
+                let firstname = document.getElementById("a").value;
+                let lastname = document.getElementById("b").value;
+                let dateofbirth = document.getElementById("c").value;
+                let emailid = document.getElementById("d").value;
+                let mobilenumber = document.getElementById("e").value;
+
+                if (!/^[A-Za-z]+$/.test(firstname)){
+                    alert("Invalid first name...!");
+                    return false;
+                }
+                if (!/^[A-Za-z]+$/.test(lastname)){
+                    alert("Invalid last name...!");
+                    return false;
+                }
+                if (!emailid.includes(".")){
+                    alert("Invalid email id...!");
+                    return false;
+                }
+                if (!/^[0-9]+$/.test(mobilenumber)){
+                    alert("Invalid mobile number...!");
+                    return false;
+                }
+                return true;
+            }
+        </script>
+    </body>
+</html>
